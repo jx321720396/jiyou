@@ -1,0 +1,5 @@
+集邮 · 满版模板 V2
+64 px 一格，左上角对齐，最近邻缩放。示例星云由 scripts/fullbleed.py 程序绘制，供验证版式。
+隐藏 Example，在 Art 画满全幅，FX 叠加发光。Corner guides 只标记四角。四项数值各含描边，战斗中可隐藏后另绘。
+Cutout 用蓝灰色模拟棋盘露出的部分。直接导出会带蓝灰色。使用 Aseprite 的文件 > 脚本 > 打开脚本文件夹，复制 StampExport.lua 后刷新脚本列表，保存源文件并运行 StampExport。按当前可见层导出当前帧，自动隐藏辅助层，使用第一帧 Cutout 裁出透明孔。请保留辅助层原名和位置。
+也可以隐藏 Cutout 和 Corner guides，导出矩形原画，用同尺寸 _mask.png 的灰度乘原画 alpha，白保留黑透明。连票先拼原画，再对整体用一次外轮廓蒙版。

@@ -1,0 +1,138 @@
+{
+  "source": "Original procedural pixel art: tools/content-pipeline/stellar.py + project V3 templates, Aseprite export",
+  "status": "prototype",
+  "cards": [
+    {
+      "id": "I-01",
+      "name": "星尘",
+      "width": 1,
+      "height": 1,
+      "cost": 10,
+      "attack": 1,
+      "health": 1,
+      "art": "res://assets/art/sprites/stellar/stamp_stardust_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_stardust.png"
+    },
+    {
+      "id": "I-02",
+      "name": "太阳",
+      "width": 2,
+      "height": 1,
+      "cost": 60,
+      "attack": 6,
+      "health": 8,
+      "art": "res://assets/art/sprites/stellar/stamp_sun_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_sun.png"
+    },
+    {
+      "id": "I-03",
+      "name": "火箭",
+      "width": 1,
+      "height": 2,
+      "cost": 40,
+      "attack": 4,
+      "health": 3,
+      "art": "res://assets/art/sprites/stellar/stamp_rocket_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_rocket.png"
+    },
+    {
+      "id": "I-04",
+      "name": "银河",
+      "width": 3,
+      "height": 1,
+      "cost": 100,
+      "attack": 3,
+      "health": 10,
+      "art": "res://assets/art/sprites/stellar/stamp_galaxy_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_galaxy.png"
+    },
+    {
+      "id": "I-05",
+      "name": "彗星",
+      "width": 1,
+      "height": 3,
+      "cost": 50,
+      "attack": 5,
+      "health": 3,
+      "art": "res://assets/art/sprites/stellar/stamp_comet_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_comet.png"
+    },
+    {
+      "id": "I-06",
+      "name": "黑洞",
+      "width": 1,
+      "height": 1,
+      "cost": 80,
+      "attack": 1,
+      "health": 10,
+      "art": "res://assets/art/sprites/stellar/stamp_black_hole_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_black_hole.png"
+    },
+    {
+      "id": "I-07",
+      "name": "月亮",
+      "width": 2,
+      "height": 1,
+      "cost": 60,
+      "attack": 2,
+      "health": 7,
+      "art": "res://assets/art/sprites/stellar/stamp_moon_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_moon.png"
+    },
+    {
+      "id": "I-08",
+      "name": "地球",
+      "width": 2,
+      "height": 1,
+      "cost": 40,
+      "attack": 2,
+      "health": 8,
+      "art": "res://assets/art/sprites/stellar/stamp_earth_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_earth.png"
+    },
+    {
+      "id": "I-09",
+      "name": "土星",
+      "width": 2,
+      "height": 1,
+      "cost": 50,
+      "attack": 3,
+      "health": 7,
+      "art": "res://assets/art/sprites/stellar/stamp_saturn_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_saturn.png"
+    },
+    {
+      "id": "I-10",
+      "name": "火星",
+      "width": 1,
+      "height": 1,
+      "cost": 40,
+      "attack": 4,
+      "health": 4,
+      "art": "res://assets/art/sprites/stellar/stamp_mars_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_mars.png"
+    },
+    {
+      "id": "I-11",
+      "name": "星云",
+      "width": 2,
+      "height": 2,
+      "cost": 70,
+      "attack": 0,
+      "health": 12,
+      "art": "res://assets/art/sprites/stellar/stamp_nebula_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_nebula.png"
+    },
+    {
+      "id": "I-12",
+      "name": "超新星",
+      "width": 2,
+      "height": 2,
+      "cost": 90,
+      "attack": 7,
+      "health": 5,
+      "art": "res://assets/art/sprites/stellar/stamp_supernova_art.png",
+      "preview": "res://assets/art/sprites/stellar/stamp_supernova.png"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "source": "Original pixel art, tools/content-pipeline/base_stamps.py, Aseprite V3 --tilted, chess_pieces.py",
+  "cards": [
+    {
+      "id": "III-01",
+      "name": "后",
+      "width": 1,
+      "height": 1,
+      "cost": 60,
+      "attack": 4,
+      "health": 6,
+      "art": "res://assets/art/sprites/chess_tilted/stamp_chess_queen_tilted_art.png",
+      "preview": "res://assets/art/sprites/chess_tilted/stamp_chess_queen_tilted.png"
+    },
+    {
+      "id": "III-02",
+      "name": "相",
+      "width": 1,
+      "height": 1,
+      "cost": 30,
+      "attack": 3,
+      "health": 4,
+      "art": "res://assets/art/sprites/chess_tilted/stamp_chess_bishop_tilted_art.png",
+      "preview": "res://assets/art/sprites/chess_tilted/stamp_chess_bishop_tilted.png"
+    },
+    {
+      "id": "III-03",
+      "name": "车",
+      "width": 1,
+      "height": 1,
+      "cost": 40,
+      "attack": 3,
+      "health": 6,
+      "art": "res://assets/art/sprites/chess_tilted/stamp_chess_rook_tilted_art.png",
+      "preview": "res://assets/art/sprites/chess_tilted/stamp_chess_rook_tilted.png"
+    },
+    {
+      "id": "III-04",
+      "name": "马",
+      "width": 1,
+      "height": 1,
+      "cost": 30,
+      "attack": 4,
+      "health": 4,
+      "art": "res://assets/art/sprites/chess_tilted/stamp_chess_knight_tilted_art.png",
+      "preview": "res://assets/art/sprites/chess_tilted/stamp_chess_knight_tilted.png"
+    },
+    {
+      "id": "III-05",
+      "name": "兵",
+      "width": 1,
+      "height": 1,
+      "cost": 10,
+      "attack": 1,
+      "health": 2,
+      "art": "res://assets/art/sprites/chess_tilted/stamp_chess_pawn_tilted_art.png",
+      "preview": "res://assets/art/sprites/chess_tilted/stamp_chess_pawn_tilted.png"
+    },
+    {
+      "id": "III-06",
+      "name": "王",
+      "width": 1,
+      "height": 1,
+      "cost": null,
+      "attack": null,
+      "health": null,
+      "art": "res://assets/art/sprites/chess_tilted/stamp_chess_king_tilted_art.png",
+      "preview": "res://assets/art/sprites/chess_tilted/stamp_chess_king_tilted.png"
+    }
+  ]
+}

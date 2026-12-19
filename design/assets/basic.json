@@ -1,0 +1,93 @@
+{
+  "source": "Original pixel art, tools/content-pipeline/base_stamps.py, Aseprite V3",
+  "cards": [
+    {
+      "id": "II-01",
+      "name": "剑",
+      "width": 1,
+      "height": 1,
+      "cost": 20,
+      "attack": 4,
+      "health": 5,
+      "art": "res://assets/art/sprites/basic/stamp_sword_art.png",
+      "preview": "res://assets/art/sprites/basic/stamp_sword.png"
+    },
+    {
+      "id": "II-02",
+      "name": "弓",
+      "width": 1,
+      "height": 1,
+      "cost": 30,
+      "attack": 2,
+      "health": 3,
+      "art": "res://assets/art/sprites/basic/stamp_bow_art.png",
+      "preview": "res://assets/art/sprites/basic/stamp_bow.png"
+    },
+    {
+      "id": "II-03",
+      "name": "盾",
+      "width": 1,
+      "height": 1,
+      "cost": 20,
+      "attack": 1,
+      "health": 9,
+      "art": "res://assets/art/sprites/basic/stamp_shield_art.png",
+      "preview": "res://assets/art/sprites/basic/stamp_shield.png"
+    },
+    {
+      "id": "III-01",
+      "name": "后",
+      "width": 1,
+      "height": 1,
+      "cost": 60,
+      "attack": 4,
+      "health": 6,
+      "art": "res://assets/art/sprites/basic/stamp_queen_art.png",
+      "preview": "res://assets/art/sprites/basic/stamp_queen.png"
+    },
+    {
+      "id": "III-02",
+      "name": "相",
+      "width": 1,
+      "height": 1,
+      "cost": 30,
+      "attack": 3,
+      "health": 4,
+      "art": "res://assets/art/sprites/basic/stamp_bishop_art.png",
+      "preview": "res://assets/art/sprites/basic/stamp_bishop.png"
+    },
+    {
+      "id": "III-03",
+      "name": "车",
+      "width": 1,
+      "height": 1,
+      "cost": 40,
+      "attack": 3,
+      "health": 6,
+      "art": "res://assets/art/sprites/basic/stamp_rook_art.png",
+      "preview": "res://assets/art/sprites/basic/stamp_rook.png"
+    },
+    {
+      "id": "III-04",
+      "name": "马",
+      "width": 1,
+      "height": 1,
+      "cost": 30,
+      "attack": 4,
+      "health": 4,
+      "art": "res://assets/art/sprites/basic/stamp_knight_art.png",
+      "preview": "res://assets/art/sprites/basic/stamp_knight.png"
+    },
+    {
+      "id": "III-05",
+      "name": "兵",
+      "width": 1,
+      "height": 1,
+      "cost": 10,
+      "attack": 1,
+      "health": 2,
+      "art": "res://assets/art/sprites/basic/stamp_pawn_art.png",
+      "preview": "res://assets/art/sprites/basic/stamp_pawn.png"
+    }
+  ]
+}

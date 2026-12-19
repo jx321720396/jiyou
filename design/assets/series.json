@@ -1,0 +1,660 @@
+{
+  "version": 1,
+  "updated": "2026-12-18",
+  "note": "系列主题与策划文档的登记表。已有系列另有卡表 design/assets/<slug>.json；规划系列的 cards 为主题草案。每套的具体效果、数值、联动机制、每局规则与关卡设计见 design/gdd/features/series/<slug>.md。",
+  "numbering": "系列编号用罗马数字：I 星空、II 基础卡牌、III 国际象棋、IV 宝石、V 风景名胜、VI 神话传说、VII 二十四节气、VIII 十二生肖、IX 十二星座。编号一经使用不再复用。",
+  "series": [
+    {
+      "order": 1,
+      "code": "I",
+      "slug": "stellar",
+      "name": "星空",
+      "name_en": "Stellar",
+      "status": "existing",
+      "count": 12,
+      "manifest": "design/assets/stellar.json",
+      "cards": [
+        "星尘",
+        "太阳",
+        "火箭",
+        "银河",
+        "彗星",
+        "黑洞",
+        "月亮",
+        "地球",
+        "土星",
+        "火星",
+        "星云",
+        "超新星"
+      ],
+      "theme": "深空夜色里的天体图谱：从星尘、火箭一路收集到太阳、月亮、黑洞与超新星，连票「日食」把日月合成一张纪念票。",
+      "visual": "深蓝黑底、冷青描边与暖金星芒；亮色主体从暗背景中跳出，近景可越出票边。",
+      "palette": [
+        "#0b1026",
+        "#1b2a5c",
+        "#79d6ff",
+        "#ffd98a",
+        "#fff7d6"
+      ],
+      "hook": "后期高费大票：占格、日轨、引力与连票。",
+      "puzzle": "月亮倒影、日轨、星座连线、黑洞吞噬、银河拼版。",
+      "design_doc": "design/gdd/features/series/stellar.md"
+    },
+    {
+      "order": 2,
+      "code": "II",
+      "slug": "basic",
+      "name": "基础卡牌",
+      "name_en": "Basic",
+      "status": "existing",
+      "count": 3,
+      "manifest": "design/assets/basic.json",
+      "manifest_note": "basic.json 同时保留试战用 8 张牌表；II 系列只计 II-01 剑、II-02 弓、II-03 盾。",
+      "cards": [
+        "剑",
+        "弓",
+        "盾"
+      ],
+      "theme": "邮局柜台最朴素的三件兵器：近战清障的剑、隔格射击的弓、占格挡线的盾。它们是全部空间规则的第一堂课。",
+      "visual": "局部黑色人物剪影衬托金属兵器；剑看斜向刀锋，弓看拉满的弦与箭尖，盾保留大面积正面轮廓。",
+      "palette": [
+        "#12131f",
+        "#3a4660",
+        "#fff2cb",
+        "#ffb347",
+        "#76e2ff"
+      ],
+      "hook": "基础规则与廉价可重复牌：相邻、直线、阻挡与守备。",
+      "puzzle": "首章教学：当面投递、盾后的信、守住一夜。",
+      "design_doc": "design/gdd/features/series/basic.md"
+    },
+    {
+      "order": 3,
+      "code": "III",
+      "slug": "chess",
+      "name": "国际象棋",
+      "name_en": "Chess",
+      "status": "existing",
+      "count": 6,
+      "manifest": "design/assets/chess.json",
+      "cards": [
+        "后",
+        "相",
+        "车",
+        "马",
+        "兵",
+        "王"
+      ],
+      "theme": "把棋盘上的六种走法收进六枚邮票：后、相、车、马、兵、王；调位、换位与兵升变让每枚棋子都值得反复读。",
+      "visual": "卡通士兵比例，以冠、斜切帽、城垛、马首和圆盔区分身份；金与墨黑、象牙白形成棋盘的对照。",
+      "palette": [
+        "#141621",
+        "#f2e8cf",
+        "#ffd166",
+        "#8a5a3c",
+        "#232b45"
+      ],
+      "hook": "棋形攻击范围与兵升变；同名副本可多张入组。",
+      "puzzle": "兵升变四种棋形、马的日字路径与拦截。",
+      "design_doc": "design/gdd/features/series/chess.md"
+    },
+    {
+      "order": 4,
+      "code": "IV",
+      "slug": "gems",
+      "name": "宝石",
+      "name_en": "Gems",
+      "status": "planned",
+      "count": 12,
+      "theme": "一年十二个月的生辰石：大地的光被切割、折射后，收进十二枚切面邮票。",
+      "visual": "深绒底上放单颗切面宝石；棱线高光、虹彩与冷光内框呼应「折光」。",
+      "palette": [
+        "#171226",
+        "#ff6fae",
+        "#ffd166",
+        "#6ff0d1",
+        "#6db9ff"
+      ],
+      "hook": "折射、切割与光照：复用太阳的光照规则，验证「光线穿过棱面」的战术选择。",
+      "puzzle": "切面折射：转动宝石把光引到指定邮标。",
+      "cards": [
+        {
+          "name": "石榴石",
+          "name_en": "Garnet",
+          "idea": "一月 · 深红；受损时留下护盾"
+        },
+        {
+          "name": "紫水晶",
+          "name_en": "Amethyst",
+          "idea": "二月 · 紫；静心，减少一次干扰"
+        },
+        {
+          "name": "海蓝宝石",
+          "name_en": "Aquamarine",
+          "idea": "三月 · 海蓝；潮汐，推拉相邻单位"
+        },
+        {
+          "name": "钻石",
+          "name_en": "Diamond",
+          "idea": "四月 · 白；折光，最硬的折射面"
+        },
+        {
+          "name": "祖母绿",
+          "name_en": "Emerald",
+          "idea": "五月 · 绿；新生，回合末回复"
+        },
+        {
+          "name": "珍珠",
+          "name_en": "Pearl",
+          "idea": "六月 · 珠白；柔光，吸收并散射伤害"
+        },
+        {
+          "name": "红宝石",
+          "name_en": "Ruby",
+          "idea": "七月 · 红；炽焰，受光时攻击提升"
+        },
+        {
+          "name": "橄榄石",
+          "name_en": "Peridot",
+          "idea": "八月 · 黄绿；迅捷，首次行动后可再移动"
+        },
+        {
+          "name": "蓝宝石",
+          "name_en": "Sapphire",
+          "idea": "九月 · 蓝；星蓝，受光时获得护盾"
+        },
+        {
+          "name": "欧泊",
+          "name_en": "Opal",
+          "idea": "十月 · 变彩；变彩，随机获得一种光色"
+        },
+        {
+          "name": "黄玉",
+          "name_en": "Topaz",
+          "idea": "十一月 · 金黄；辉光，点亮十字范围"
+        },
+        {
+          "name": "绿松石",
+          "name_en": "Turquoise",
+          "idea": "十二月 · 青绿；守护印，为同行友方挡下一次伤害"
+        }
+      ],
+      "design_doc": "design/gdd/features/series/gems.md"
+    },
+    {
+      "order": 5,
+      "code": "V",
+      "slug": "landmarks",
+      "name": "风景名胜",
+      "name_en": "Landmarks",
+      "status": "planned",
+      "count": 12,
+      "theme": "纸上的远方：十二处中华名胜，一票一景，把山川、宫阙与园林装进邮册。",
+      "visual": "青绿山水、地平线雾带与暖色日出；四角相片贴角像贴进相册的旅途照片。",
+      "palette": [
+        "#233a4a",
+        "#3b7a6a",
+        "#bfe8c8",
+        "#f2a65a",
+        "#f4e4bd"
+      ],
+      "hook": "地形与关隘：让「占格 / 视野 / 通行」有可读的地标载体。",
+      "puzzle": "路线拼图：把名胜票摆成一条通邮路线。",
+      "cards": [
+        {
+          "name": "万里长城",
+          "name_en": "Great Wall",
+          "idea": "城垣：阻挡与连墙"
+        },
+        {
+          "name": "北京故宫",
+          "name_en": "Forbidden City",
+          "idea": "宫阙：本体守卫"
+        },
+        {
+          "name": "敦煌莫高窟",
+          "name_en": "Mogao Caves",
+          "idea": "壁画：幻象与复制"
+        },
+        {
+          "name": "布达拉宫",
+          "name_en": "Potala Palace",
+          "idea": "高原：高处立足"
+        },
+        {
+          "name": "黄山",
+          "name_en": "Mount Huangshan",
+          "idea": "云海：迎客松与雾"
+        },
+        {
+          "name": "泰山",
+          "name_en": "Mount Tai",
+          "idea": "日出：镇岳与稳固"
+        },
+        {
+          "name": "桂林山水",
+          "name_en": "Guilin",
+          "idea": "山水：倒影与穿行"
+        },
+        {
+          "name": "杭州西湖",
+          "name_en": "West Lake",
+          "idea": "断桥：桥与月影"
+        },
+        {
+          "name": "苏州园林",
+          "name_en": "Suzhou Gardens",
+          "idea": "花窗：移门与借景"
+        },
+        {
+          "name": "九寨沟",
+          "name_en": "Jiuzhaigou",
+          "idea": "彩池：倒影与反射"
+        },
+        {
+          "name": "张家界",
+          "name_en": "Zhangjiajie",
+          "idea": "石柱：险峰与狭道"
+        },
+        {
+          "name": "秦始皇陵兵马俑",
+          "name_en": "Terracotta Army",
+          "idea": "军阵：成列加成"
+        }
+      ],
+      "design_doc": "design/gdd/features/series/landmarks.md"
+    },
+    {
+      "order": 6,
+      "code": "VI",
+      "slug": "myths",
+      "name": "神话传说",
+      "name_en": "Myths",
+      "status": "planned",
+      "count": 12,
+      "theme": "上古的回声：从盘古开天到鲲鹏展翅，十二则神话与传说，每一枚都对应一种「传说级」规则。",
+      "visual": "玄墨、朱砂与鎏金；红日、祥云与远山剪影，角上云纹、底部朱印。",
+      "palette": [
+        "#1a1418",
+        "#b83a2e",
+        "#e8b55a",
+        "#4f9d8b",
+        "#f5e8cf"
+      ],
+      "hook": "传说级高费与跨套联动：后羿—太阳、嫦娥—月亮、牛郎织女—星座。",
+      "puzzle": "故事复原：按时间顺序拼回神话票。",
+      "cards": [
+        {
+          "name": "盘古开天",
+          "name_en": "Pangu",
+          "idea": "开辟：改变地形"
+        },
+        {
+          "name": "女娲补天",
+          "name_en": "Nuwa",
+          "idea": "修补：恢复与补位"
+        },
+        {
+          "name": "后羿射日",
+          "name_en": "Houyi",
+          "idea": "射日：克制太阳 / 与太阳连票"
+        },
+        {
+          "name": "嫦娥奔月",
+          "name_en": "Chang'e",
+          "idea": "奔月：沿日轨移动 / 与月亮连票"
+        },
+        {
+          "name": "夸父逐日",
+          "name_en": "Kuafu",
+          "idea": "逐日：追击与越界"
+        },
+        {
+          "name": "精卫填海",
+          "name_en": "Jingwei",
+          "idea": "填海：把空列变成陆地"
+        },
+        {
+          "name": "大禹治水",
+          "name_en": "Yu",
+          "idea": "治水：改道与疏导"
+        },
+        {
+          "name": "哪吒闹海",
+          "name_en": "Nezha",
+          "idea": "闹海：变身与混天绫"
+        },
+        {
+          "name": "齐天大圣",
+          "name_en": "Sun Wukong",
+          "idea": "筋斗云：远行与分身"
+        },
+        {
+          "name": "白蛇传",
+          "name_en": "White Snake",
+          "idea": "断桥：水漫与相连"
+        },
+        {
+          "name": "牛郎织女",
+          "name_en": "Cowherd and Weaver",
+          "idea": "鹊桥：连线与重逢"
+        },
+        {
+          "name": "鲲鹏展翅",
+          "name_en": "Kunpeng",
+          "idea": "扶摇：远行与风"
+        }
+      ],
+      "design_doc": "design/gdd/features/series/myths.md"
+    },
+    {
+      "order": 7,
+      "code": "VII",
+      "slug": "solar_terms",
+      "name": "二十四节气",
+      "name_en": "Solar Terms",
+      "status": "planned",
+      "count": 24,
+      "theme": "一年的二十四封信：四季各六张，春分、夏至、秋分、冬至是每季的节奏点。",
+      "visual": "四季四贴色——春芽绿、夏阳橙、秋叶金、冬雪蓝；细密二十四齿轮廓与四边中点四季徽。",
+      "palette": [
+        "#7ccf7a",
+        "#ff9c4a",
+        "#e8b84a",
+        "#8fc7e8",
+        "#f6f0df"
+      ],
+      "hook": "周期轮转：每 6 张组成一季循环，验证「回合/季节推进」类规则。",
+      "puzzle": "节气排序与时间盘。",
+      "cards": [
+        {
+          "name": "立春",
+          "name_en": "Start of Spring",
+          "idea": "春 · 复苏"
+        },
+        {
+          "name": "雨水",
+          "name_en": "Rain Water",
+          "idea": "春 · 细雨"
+        },
+        {
+          "name": "惊蛰",
+          "name_en": "Awakening of Insects",
+          "idea": "春 · 唤醒"
+        },
+        {
+          "name": "春分",
+          "name_en": "Spring Equinox",
+          "idea": "春 · 节点"
+        },
+        {
+          "name": "清明",
+          "name_en": "Pure Brightness",
+          "idea": "春 · 清朗"
+        },
+        {
+          "name": "谷雨",
+          "name_en": "Grain Rain",
+          "idea": "春 · 润谷"
+        },
+        {
+          "name": "立夏",
+          "name_en": "Start of Summer",
+          "idea": "夏 · 生长"
+        },
+        {
+          "name": "小满",
+          "name_en": "Grain Buds",
+          "idea": "夏 · 将满"
+        },
+        {
+          "name": "芒种",
+          "name_en": "Grain in Ear",
+          "idea": "夏 · 忙种"
+        },
+        {
+          "name": "夏至",
+          "name_en": "Summer Solstice",
+          "idea": "夏 · 节点"
+        },
+        {
+          "name": "小暑",
+          "name_en": "Minor Heat",
+          "idea": "夏 · 初热"
+        },
+        {
+          "name": "大暑",
+          "name_en": "Major Heat",
+          "idea": "夏 · 极热"
+        },
+        {
+          "name": "立秋",
+          "name_en": "Start of Autumn",
+          "idea": "秋 · 收敛"
+        },
+        {
+          "name": "处暑",
+          "name_en": "End of Heat",
+          "idea": "秋 · 止暑"
+        },
+        {
+          "name": "白露",
+          "name_en": "White Dew",
+          "idea": "秋 · 露白"
+        },
+        {
+          "name": "秋分",
+          "name_en": "Autumn Equinox",
+          "idea": "秋 · 节点"
+        },
+        {
+          "name": "寒露",
+          "name_en": "Cold Dew",
+          "idea": "秋 · 寒露"
+        },
+        {
+          "name": "霜降",
+          "name_en": "Frost's Descent",
+          "idea": "秋 · 初霜"
+        },
+        {
+          "name": "立冬",
+          "name_en": "Start of Winter",
+          "idea": "冬 · 收藏"
+        },
+        {
+          "name": "小雪",
+          "name_en": "Minor Snow",
+          "idea": "冬 · 初雪"
+        },
+        {
+          "name": "大雪",
+          "name_en": "Major Snow",
+          "idea": "冬 · 大雪"
+        },
+        {
+          "name": "冬至",
+          "name_en": "Winter Solstice",
+          "idea": "冬 · 节点"
+        },
+        {
+          "name": "小寒",
+          "name_en": "Minor Cold",
+          "idea": "冬 · 初寒"
+        },
+        {
+          "name": "大寒",
+          "name_en": "Major Cold",
+          "idea": "冬 · 极寒"
+        }
+      ],
+      "design_doc": "design/gdd/features/series/solar_terms.md"
+    },
+    {
+      "order": 8,
+      "code": "VIII",
+      "slug": "zodiac",
+      "name": "十二生肖",
+      "name_en": "Zodiac",
+      "status": "planned",
+      "count": 12,
+      "theme": "轮流值岁的十二位信使：从鼠到猪，每年一封盖着生肖圆章的信。",
+      "visual": "宣纸底色、剪纸剪影与朱红圆章；十二个圆点环记录轮值。",
+      "palette": [
+        "#d3452f",
+        "#f3e6c8",
+        "#1a1614",
+        "#f2c14e",
+        "#8a2c22"
+      ],
+      "hook": "组合与轮值：相邻/成对生肖的配合，验证「组合」类规则。",
+      "puzzle": "生肖序列：把打乱的生肖排回轮值顺序。",
+      "cards": [
+        {
+          "name": "鼠",
+          "name_en": "Rat",
+          "idea": "轮值之始"
+        },
+        {
+          "name": "牛",
+          "name_en": "Ox",
+          "idea": "负重"
+        },
+        {
+          "name": "虎",
+          "name_en": "Tiger",
+          "idea": "威猛"
+        },
+        {
+          "name": "兔",
+          "name_en": "Rabbit",
+          "idea": "灵巧"
+        },
+        {
+          "name": "龙",
+          "name_en": "Dragon",
+          "idea": "腾云"
+        },
+        {
+          "name": "蛇",
+          "name_en": "Snake",
+          "idea": "游走"
+        },
+        {
+          "name": "马",
+          "name_en": "Horse",
+          "idea": "奔行"
+        },
+        {
+          "name": "羊",
+          "name_en": "Goat",
+          "idea": "和顺"
+        },
+        {
+          "name": "猴",
+          "name_en": "Monkey",
+          "idea": "机敏"
+        },
+        {
+          "name": "鸡",
+          "name_en": "Rooster",
+          "idea": "报晓"
+        },
+        {
+          "name": "狗",
+          "name_en": "Dog",
+          "idea": "守夜"
+        },
+        {
+          "name": "猪",
+          "name_en": "Pig",
+          "idea": "丰足"
+        }
+      ],
+      "design_doc": "design/gdd/features/series/zodiac.md"
+    },
+    {
+      "order": 9,
+      "code": "IX",
+      "slug": "constellations",
+      "name": "十二星座",
+      "name_en": "Constellations",
+      "status": "planned",
+      "count": 12,
+      "theme": "夜空连线：十二星座各占一幅星图，连线成形，也连成阵。",
+      "visual": "午夜蓝与靛紫底、银白星点、星图连线；四边中点以星点菱形相连。",
+      "palette": [
+        "#101633",
+        "#2d2a66",
+        "#8be9ff",
+        "#ffe2a0",
+        "#dfe6ff"
+      ],
+      "hook": "连线与阵形：座位排成星座图形时触发加成，与寻邮的「夜空连线」同源。",
+      "puzzle": "星座连线：沿可用星线连接目标星点。",
+      "cards": [
+        {
+          "name": "白羊",
+          "name_en": "Aries",
+          "idea": "火 · 先手"
+        },
+        {
+          "name": "金牛",
+          "name_en": "Taurus",
+          "idea": "土 · 稳固"
+        },
+        {
+          "name": "双子",
+          "name_en": "Gemini",
+          "idea": "风 · 成对"
+        },
+        {
+          "name": "巨蟹",
+          "name_en": "Cancer",
+          "idea": "水 · 守护"
+        },
+        {
+          "name": "狮子",
+          "name_en": "Leo",
+          "idea": "火 · 威压"
+        },
+        {
+          "name": "处女",
+          "name_en": "Virgo",
+          "idea": "土 · 精细"
+        },
+        {
+          "name": "天秤",
+          "name_en": "Libra",
+          "idea": "风 · 平衡"
+        },
+        {
+          "name": "天蝎",
+          "name_en": "Scorpio",
+          "idea": "水 · 毒刺"
+        },
+        {
+          "name": "射手",
+          "name_en": "Sagittarius",
+          "idea": "火 · 远射"
+        },
+        {
+          "name": "摩羯",
+          "name_en": "Capricorn",
+          "idea": "土 · 登峰"
+        },
+        {
+          "name": "水瓶",
+          "name_en": "Aquarius",
+          "idea": "风 · 涌动"
+        },
+        {
+          "name": "双鱼",
+          "name_en": "Pisces",
+          "idea": "水 · 双生"
+        }
+      ],
+      "design_doc": "design/gdd/features/series/constellations.md"
+    }
+  ]
+}
