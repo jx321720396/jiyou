@@ -1,0 +1,37 @@
+function ship(ghost=false,sunk=false){
+ let [W,H]=dims();let h=H*.77,w=W,c=ghost?M:sunk?T:I,b=ghost?V:sunk?N:X
+ if(!sunk)sea(Math.floor(h),ghost)
+ let x=w/2,y=round(h),k=w/128
+ function p(a,d){return [x+a*k,y+d*k]}
+ function q(col,...v){poly(col,...v.map((n,i)=>n*k+(i%2?y:x)))}
+ function l(col,a,d,e,f,n=1){line(col,...p(a,d),...p(e,f),n)}
+ for(let [a,t] of [[-26,-31],[0,-40],[23,-33]]){
+ l(K,a,t,a,-6,2);l(G,a,t,a,-6)
+ l(K,a,t,-43,-6);l(K,a,t,43,-6)
+ q(ghost?M:R,a,t,a-13,t-1,a-9,t+2,a-13,t+4,a,t+3)
+ for(let j=0;j<2;j++){
+ let d=t+5+j*12,r=8+j*3
+ l(K,a-r-2,d,a+r+2,d,2)
+ q(b,a-r,d+1,a+r,d+1,a+r-3,d+7,a+r,d+12,a,d+10,a-r-2,d+12,a-r+1,d+7)
+ q(c,a-r,d+1,a+r-2,d+1,a+r-5,d+6,a+r-3,d+9,a-r,d+10,a-r+1,d+4)
+ l(b,a-r+3,d+3,a-r+2,d+8)
+ if(ghost||sunk)q(N,a-5,d+10,a-3,d+5,a-2,d+10)
+ if(!a&&!j)star(...p(a,d+6),4*k,ghost?N:R)
+ }}
+ q(c,25,-27,47,-11,29,-13)
+ l(K,32,-7,55,-16,2)
+ q(K,-46,-13,-26,-11,-20,-8,29,-8,48,-13,37,0,-32,0)
+ q(ghost?T:O,-43,-11,-26,-10,-20,-7,29,-7,44,-11,35,-2,-34,-2)
+ l(ghost?M:Y,-41,-10,-20,-6);l(ghost?M:Y,-20,-6,32,-6)
+ for(let j=-33;j<36;j+=6)rect(ghost?M:K,...p(j,-5),2*k,2*k)
+ if(!sunk)for(let j=0;j<w;j++)rect(j%2?V:c,rnd()*w,h+rnd()*9,7,1)
+}
+card('wreck',2,1,()=>{
+ for(let j=0;j<64;j++)rect([V,T,B,N][j>>4],0,j,128,1)
+ ship(false,true)
+ for(let j=0;j<60;j++){let x=rnd()*128;oval(j%3?N:T,x,52+sin(x/14)*3+rnd()*6,9,4)}
+ for(let x of [10,16,22,101,111,115]){
+ let y=32+rnd()*16
+ for(let d of [-1,1])line(R,x,y+12,x+d*5,y+5,2)
+ line(F,x,y,x,55,2);ring(M,x+3,y-6,2);ring(M,x,y-11,1)}
+})

@@ -5,13 +5,8 @@ import markdown
 from bs4 import BeautifulSoup
 
 base=Path(__file__).resolve().parents[2]/'design/gdd'
-sections={'overview':'策划总览','battle':'战斗规则','campaign':'关卡与教学','album':'集邮与天体','presentation':'表现与验收','series':'系列主题','series_template':'策划模板','series_index':'系列索引','s_basic':'基础卡牌','s_chess':'国际象棋','s_stellar':'星空','s_gems':'宝石','s_landmarks':'风景名胜','s_myths':'神话传说','s_solar_terms':'二十四节气','s_zodiac':'十二生肖','s_constellations':'十二星座'}
-paths={k:base/('GDD.md' if k=='overview' else f'features/{k}/design.md') for k in ('overview','battle','campaign','album','presentation')}
-paths['series']=base/'features/album/series-themes.md'
-paths['series_template']=base/'features/series/_template.md'
-paths['series_index']=base/'features/series/README.md'
-for _s in ('basic','chess','stellar','gems','landmarks','myths','solar_terms','zodiac','constellations'):
-    paths['s_'+_s]=base/f'features/series/{_s}.md'
+sections={'overview':'策划总览','battle':'战斗规则','campaign':'关卡与教学','album':'集邮与天体','presentation':'表现与验收'}
+paths={k:base/('GDD.md' if k=='overview' else f'features/{k}/design.md') for k in sections}
 translations={'Feature index':'功能目录','Milestones':'里程碑','Decisions':'设计决策','Change log':'版本记录'}
 def render(key,path):
     md=path.read_text('utf-8-sig').replace('[ASSUMPTION]','<em>提案</em>').replace('[待填]','<em>待定</em>')

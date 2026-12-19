@@ -162,8 +162,7 @@ with tempfile.TemporaryDirectory() as tmp:
             assert im.size==(w,h) and im.getchannel('A').tobytes()==Image.open(str(tpl)+'_mask.png').tobytes()
         sheet.alpha_composite(im,(10,10+138*i) if wide else (10+138*i,138-b*64))
 sheet.resize((552,1400) if wide else (1400,552),0).save(src/'preview.png')
-exports=src.parent/'archive/exports';exports.mkdir(parents=True,exist_ok=True)
-with zipfile.ZipFile(exports/(series+'.zip'),'w',zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(src.parent/(series+'.zip'),'w',zipfile.ZIP_DEFLATED) as z:
     for f in files+[src/'preview.png']:z.write(f,f.name)
 
 

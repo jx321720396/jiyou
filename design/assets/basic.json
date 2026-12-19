@@ -2,7 +2,7 @@
   "source": "Original pixel art, tools/content-pipeline/base_stamps.py, Aseprite V3",
   "cards": [
     {
-      "id": "II-01",
+      "id": "I-01",
       "name": "剑",
       "width": 1,
       "height": 1,
@@ -13,7 +13,7 @@
       "preview": "res://assets/art/sprites/basic/stamp_sword.png"
     },
     {
-      "id": "II-02",
+      "id": "I-02",
       "name": "弓",
       "width": 1,
       "height": 1,
@@ -24,7 +24,7 @@
       "preview": "res://assets/art/sprites/basic/stamp_bow.png"
     },
     {
-      "id": "II-03",
+      "id": "I-03",
       "name": "盾",
       "width": 1,
       "height": 1,
@@ -35,7 +35,7 @@
       "preview": "res://assets/art/sprites/basic/stamp_shield.png"
     },
     {
-      "id": "III-01",
+      "id": "II-01",
       "name": "后",
       "width": 1,
       "height": 1,
@@ -46,7 +46,7 @@
       "preview": "res://assets/art/sprites/basic/stamp_queen.png"
     },
     {
-      "id": "III-02",
+      "id": "II-02",
       "name": "相",
       "width": 1,
       "height": 1,
@@ -57,7 +57,7 @@
       "preview": "res://assets/art/sprites/basic/stamp_bishop.png"
     },
     {
-      "id": "III-03",
+      "id": "II-03",
       "name": "车",
       "width": 1,
       "height": 1,
@@ -68,7 +68,7 @@
       "preview": "res://assets/art/sprites/basic/stamp_rook.png"
     },
     {
-      "id": "III-04",
+      "id": "II-04",
       "name": "马",
       "width": 1,
       "height": 1,
@@ -79,7 +79,7 @@
       "preview": "res://assets/art/sprites/basic/stamp_knight.png"
     },
     {
-      "id": "III-05",
+      "id": "II-05",
       "name": "兵",
       "width": 1,
       "height": 1,

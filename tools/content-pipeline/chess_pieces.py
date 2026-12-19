@@ -65,8 +65,6 @@ def render(i,tilted=False,diagonal=False):
     if i==1:
         profile(14,[1,2,3,4,5,6,7,8,8,9,9,9,8,7,6,5])
         ball(32,12,2)
-        line(ink,30,24,39,15,n=3)
-        line(sun,32,25,40,17)
         collar(30,10)
         poly(pal[4],29,34,35,34,37,42,32,39,27,42)
     if i==2:

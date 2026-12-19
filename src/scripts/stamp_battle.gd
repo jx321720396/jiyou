@@ -13,7 +13,7 @@ const WAVES := {
 	1:[["盾",2,3],["弓",2,1]], 2:[["兵",1,3]], 3:[["相",3,2]],
 	4:[["剑",3,3]], 5:[["马",0,3]], 6:[["车",3,1]], 8:[["后",1,1]]
 }
-const DECK := ["兵","剑","盾","弓","兵","相","车","马","后","兵","剑","盾","弓","兵","兵","兵"]
+const DECK := ["兵","剑","盾","弓","苹果","拳头","兵","相","车","马","后","兵","剑","盾","弓","兵","兵","兵"]
 var board := {}
 var hand: Array = []
 var draw_index := 0
@@ -24,6 +24,43 @@ var result := ""
 var events: Array[String] = []
 var rng := RandomNumberGenerator.new()
 var hp := {true:20,false:20}
+
+# Instant stamps have no board stats or deployment footprint.
+const INSTANTS := {
+	"苹果": {"cost":10, "delta":3, "hint":"拖到受伤的友方邮票上，最多回复 3 点生命。"},
+	"拳头": {"cost":20, "delta":-2, "hint":"拖到敌方邮票上，立即造成 2 点伤害。"}
+}
+
+static func price(kind: String) -> int:
+	return INSTANTS[kind].cost if INSTANTS.has(kind) else STATS[kind][0]
+
+# Return the actual change, clamped to the unit's current cap and remaining life.
+# Zero means that the drop must not consume the card or postage.
+func instant_delta(i: int, p: Vector2i) -> int:
+	if result!="" or i<0 or i>=hand.size() or not board.has(p):
+		return 0
+	var kind: String = hand[i]
+	if not INSTANTS.has(kind) or money < price(kind):
+		return 0
+	var delta: int = INSTANTS[kind].delta
+	var unit: Dictionary = board[p]
+	if unit.ally != (delta > 0):
+		return 0
+	return clampi(unit.hp+delta,0,unit.cap)-unit.hp
+
+func play_instant(i: int, p: Vector2i) -> int:
+	var delta := instant_delta(i,p)
+	if delta == 0:
+		return 0
+	var kind: String = hand.pop_at(i)
+	var target: Dictionary = board[p]
+	money -= price(kind)
+	target.hp += delta
+	events.append("%s → %s%s  %+d%s" % [kind,coord(p),target.kind,delta," 击破" if target.hp == 0 else ""])
+	if target.hp == 0:
+		board.erase(p)
+	return delta
+
 
 func _init(seed_value: int = 42) -> void:
 	rng.seed = seed_value
@@ -63,7 +100,7 @@ func vacant(p: Vector2i) -> bool:
 func can_place(i: int, p: Vector2i) -> bool:
 	if result!="" or i<0 or i>=hand.size() or not vacant(p):
 		return false
-	return money>=STATS[hand[i]][0] and p.y >= (6 if hand[i]=="兵" else 4)
+	return not INSTANTS.has(hand[i]) and money>=price(hand[i]) and p.y >= (6 if hand[i]=="兵" else 4)
 
 func deploy(i: int, p: Vector2i) -> bool:
 	if not can_place(i,p):

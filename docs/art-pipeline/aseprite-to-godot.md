@@ -10,8 +10,7 @@
 ## 目录
 
 - **源文件（不导入 Godot）**：`assets/art/aseprite/`
-  - `stamp-templates/stamps128-v3/` — 通用 128 px/格 满版模板（8 种票幅：1x1 … 3x2）
-  - `stamp-templates/series/` — ⚠️ 已废弃的 AI 美术模板（作者自绘美术，不要参考；仅存档，见该目录 README）
+  - `stamp-templates/stamps128-v3/` — 当前采用的 128 px/格 满版模板（8 种票幅：1x1 … 3x2）
   - `archive/stamps64-v1/`、`archive/stamps64-v2/` — 64 px 历史版本，仅作参考
   - 该目录含 `.gdignore`，Godot 不会扫描或导入这里的 `.aseprite` / `_mask.png` / `_sample.png`
 - **导出后供游戏使用的贴图**：`assets/art/sprites/`（通用）、`assets/art/ui/`（界面）、`assets/art/atlases/`（图集）、`assets/art/backgrounds/`
@@ -30,10 +29,6 @@
 - `*_sample.png`：版式示例，供验证用，不直接进游戏
 
 详细说明见 `assets/art/aseprite/stamp-templates/stamps128-v3/说明.txt`。
-
-## 按系列选择模板
-
-- 通用模板 `stamps128-v3/` 仍可作画布参考；`stamp-templates/series/` 是已废弃的 AI 美术模板效果，**不要参考**（作者自绘美术）。
 
 ## 从 Aseprite 导出
 
@@ -59,5 +54,4 @@
 python tools/content-pipeline/stamps128.py     # 128px 模板 → assets/art/aseprite/stamp-templates/stamps128-v3/
 python tools/content-pipeline/fullbleed.py     # 64px v2 归档 → assets/art/aseprite/archive/stamps64-v2/
 python tools/content-pipeline/stamps.py        # 64px v1 归档 → assets/art/aseprite/archive/stamps64-v1/
-# python tools/content-pipeline/series_templates.py   # 已废弃：AI 美术模板生成器，仅存档，请勿再运行
 ```

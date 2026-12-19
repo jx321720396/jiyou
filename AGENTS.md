@@ -15,7 +15,7 @@ For any game-development task, load the `router` skill first and follow the skil
 |------|------|
 | `src/` | 全部游戏代码：`main/` 入口、`scenes/` 可复用场景、`scripts/` 系统脚本、`autoload/` 自动加载单例、`ui/` 界面、`resources/` 自定义 Resource 与 `.tres` |
 | `assets/` | Godot 资源根：`art/` 贴图与美术、`audio/` 音频、`fonts/` 字体、`shaders/`、`vfx/`、`data/` 数据表 |
-| `assets/art/aseprite/` | **Aseprite 源文件**（`.aseprite` + 模板 + 历史归档；打包 zip 在 `archive/exports/`）。目录内有 `.gdignore`，Godot 不会导入 |
+| `assets/art/aseprite/` | **Aseprite 源文件**（`.aseprite` + 模板 + 历史归档）。目录内有 `.gdignore`，Godot 不会导入 |
 | `assets/art/sprites/` | 从 Aseprite 导出的 PNG（运行时贴图）；界面贴图放 `assets/art/ui/` |
 | `design/` | 策划文档：`gdd/` 概念与系统设计、`assets/` 资产清单、`narrative/`、`levels/`、`balance/` |
 | `docs/` | 技术文档：`architecture/`、`adr/`、`art-pipeline/`、`engine-reference/godot/`（Godot 4.7 API 参考） |
@@ -45,8 +45,6 @@ For any game-development task, load the `router` skill first and follow the skil
 ## 工作流提示
 
 - 美术管线见 `docs/art-pipeline/aseprite-to-godot.md`
-- 九套系列的主题、具体效果、数值、联动机制、每局规则与关卡设计见 `design/gdd/features/series_v2/`（当前生效稿：索引 `README.md`、模板 `_template.md`、全卡速查 `ALL_CARDS.md`、经济 `ECONOMY.md`、前三套平衡 `BALANCE_TOP3.md`、牌组 `decks/`）；`design/gdd/features/series/` 是 v1 原稿归档；登记表在 `design/assets/series.json`；主题设定见 `design/gdd/features/album/series-themes.md`
-- 美术由作者自绘；`assets/art/aseprite/stamp-templates/series/` 是已废弃的 AI 美术模板，不要参考
 - 引擎版本与参考文档见 `docs/engine-reference/godot/`（引擎 4.7.2，模型知识可能滞后）
 - 项目配置（引擎、命名、命令）见 `project.yaml`
 - 需要策划/设计文稿时先建骨架，未知内容标 `[待填]`

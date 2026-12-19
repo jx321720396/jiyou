@@ -28,7 +28,7 @@ def corner(title,val):
     if title=='Attack':glyph(7 if tilted else 8,y,'0103070e541820','76e2ff')
     if title=='HP':glyph(x-8,y,'367f7f3e1c0800','ff6683')
     if title=='ID':
-        glyph(6,6,('15' if s.startswith('III') else '0a')*7,'b9cef8')
+        glyph(6,6,('0a' if s.startswith('II') else '04')*7,'b9cef8')
         x,s=12,s.lstrip('I')
     for i,ch in enumerate(s):
         glyph(x+i*(5 if pieces and title=="ID" else 6),y,digits['0123456789I-'.index(ch)],'b9cef8' if title=='ID' else 'fff6db')
@@ -88,52 +88,73 @@ def landscape(i):
         x,y=rng.randrange(64),rng.randrange(48,65)
         line(K,x,y,x+2,y-3)
     return sky
+def sword_actor():
+    # Half figure and raised gauntlet.
+    poly(K,63,10,54,12,49,19,48,26,44,30,48,32,47,40,39,44,24,64,64,64)
+    poly(N,63,13,56,14,51,19,50,25,63,22)
+    line(O,49,23,52,16,57,13,62,12)
+    line(G,48,28,55,26)
+    poly(N,42,41,57,35,63,36,63,42,47,46)
+    line(B,39,44,51,39,61,38)
+
+def blade():
+    line(K,36,39,55,58,n=8)
+    line(O,36,39,54,57,n=4)
+    poly(K,8,14,20,17,44,36,35,45,11,23)
+    poly(M,10,16,19,18,43,37,36,43,12,22)
+    poly(W,10,16,19,18,43,37,39,40)
+    poly(S,11,17,39,40,36,42,13,22)
+    line(P,16,21,38,40,n=2)
+    line('#80ecff',16,20,39,39)
+    poly(K,25,49,33,46,47,31,48,24,52,26,52,33,34,51,27,53)
+    poly(O,27,50,34,47,49,30,49,26,51,28,50,33,33,50,28,52)
+    line(Y,27,50,34,47,49,31,49,27,n=2)
+    gem(40,40,4,'#00acc5')
+
+def gauntlet():
+    poly(K,42,48,46,43,52,45,54,50,51,55,46,54)
+    line(P,44,48,48,45,52,47,n=2)
+    line(P,47,51,50,48)
+
+def archer():
+    poly(K,0,15,10,14,18,19,21,26,24,30,20,31,19,37,11,41,27,61,24,64,0,64)
+    poly(N,0,18,11,16,17,21,20,25,5,27)
+    line(G,13,25,19,24)
+    line(K,4,41,18,39,39,31,n=8)
+    line(N,16,38,38,30,n=3)
+
+def bow_string():
+    line(W,26,14,10,36,36,54,n=1)
+
+def arrow():
+    line(K,9,36,55,23,n=3)
+    line(Y,9,35,55,22)
+    poly(K,49,19,62,20,51,29)
+    poly(W,50,20,60,21,52,26)
+    poly(M,51,23,60,21,52,26)
+    poly('#ec6433',6,33,14,32,19,33,12,36)
+
+def bow_frame():
+    path=(25,14,29,15,36,16,41,21,42,28,46,35,46,43,37,52,36,57)
+    line(K,*path,n=6)
+    line(B,*path,n=4)
+    line(G,*path,n=2)
+    line(Y,26,13,36,15,41,20)
+    line(Y,47,35,47,43,39,51)
+    line(K,41,26,44,34,n=5)
+    line(O,40,26,43,34,n=2)
+    gem(42,30,2,'#67ebb3')
+
 def weapon(i):
     if i==0:
-        # Half figure and raised gauntlet.
-        poly(K,63,10,54,12,49,19,48,26,44,30,48,32,47,40,39,44,24,64,64,64)
-        poly(N,63,13,56,14,51,19,50,25,63,22)
-        line(O,49,23,52,16,57,13,62,12)
-        line(G,48,28,55,26)
-        poly(N,42,41,57,35,63,36,63,42,47,46)
-        line(B,39,44,51,39,61,38)
-        line(K,36,39,55,58,n=8)
-        line(O,36,39,54,57,n=4)
-        poly(K,8,14,20,17,44,36,35,45,11,23)
-        poly(M,10,16,19,18,43,37,36,43,12,22)
-        poly(W,10,16,19,18,43,37,39,40)
-        poly(S,11,17,39,40,36,42,13,22)
-        line(P,16,21,38,40,n=2)
-        line('#80ecff',16,20,39,39)
-        poly(K,25,49,33,46,47,31,48,24,52,26,52,33,34,51,27,53)
-        poly(O,27,50,34,47,49,30,49,26,51,28,50,33,33,50,28,52)
-        line(Y,27,50,34,47,49,31,49,27,n=2)
-        gem(40,40,4,'#00acc5')
-        poly(K,42,48,46,43,52,45,54,50,51,55,46,54)
-        line(P,44,48,48,45,52,47,n=2)
-        line(P,47,51,50,48)
+        sword_actor()
+        blade()
+        gauntlet()
     if i==1:
-        poly(K,0,15,10,14,18,19,21,26,24,30,20,31,19,37,11,41,27,61,24,64,0,64)
-        poly(N,0,18,11,16,17,21,20,25,5,27)
-        line(G,13,25,19,24)
-        line(K,4,41,18,39,39,31,n=8)
-        line(N,16,38,38,30,n=3)
-        line(W,26,14,10,36,36,54,n=1)
-        line(K,9,36,55,23,n=3)
-        line(Y,9,35,55,22)
-        poly(K,49,19,62,20,51,29)
-        poly(W,50,20,60,21,52,26)
-        poly(M,51,23,60,21,52,26)
-        poly('#ec6433',6,33,14,32,19,33,12,36)
-        path=(25,14,29,15,36,16,41,21,42,28,46,35,46,43,37,52,36,57)
-        line(K,*path,n=6)
-        line(B,*path,n=4)
-        line(G,*path,n=2)
-        line(Y,26,13,36,15,41,20)
-        line(Y,47,35,47,43,39,51)
-        line(K,41,26,44,34,n=5)
-        line(O,40,26,43,34,n=2)
-        gem(42,30,2,'#67ebb3')
+        archer()
+        bow_string()
+        arrow()
+        bow_frame()
     if i==2:
         circle(K,42,21,12)
         poly(K,35,23,56,19,55,29,64,35,64,64,5,64,14,37)
@@ -232,95 +253,96 @@ def chess(i):
         for x in [17,43]:rect(P,x,33,x+4,41)
         poly('#127e85',17,40,32,43,47,40,44,46,31,49,18,45)
         line('#58e0ce',19,41,32,44,45,41)
-import zipfile
-names=['sword','bow','shield','queen','bishop','rook','knight','pawn']
-stats=re.findall(r'"(.)":\[(\d+),(\d+),(\d+),"',(root/'src/scripts/stamp_battle.gd').read_text('utf8'))
-assert ''.join(v[0] for v in stats)=='剑弓盾后相车马兵'
-if pieces:
-    from chess_pieces import render
-    names.append('king')
-    stats.append(('王','--','-','-'))
-sheet=Image.new('RGBA',(416,280) if pieces else (552,280),'#30394b')
-files=[]
-manifest=[]
-exe='E:/steam/steamapps/common/Aseprite/aseprite.exe'
-with tempfile.TemporaryDirectory() as tmp:
-    p=Path(tmp)
-    lua=p/'build.lua'
-    lua.write_text("""
-local s=app.open(app.params.template)
-local cut
-for _,l in ipairs(s.layers) do
-  local name=l.name
-  if name:sub(1,7)=='Example' then name='Sky' l.name=name end
-  if name=='Cutout' then cut=l
-  else
-    local img=Image{fromFile=app.params.tmp..'/'..name..'.png'}
-    s:newCel(l,1,img,Point(0,0))
-    l.isVisible=name~='Corner guides'
-  end
-end
-s:saveAs(app.params.source)
-cut.isVisible=false
-local function export(path)
-  local img=Image(s.spec)
-  img:drawSprite(s,1)
-  local cel=cut:cel(1)
-  for it in cel.image:pixels() do
-    if app.pixelColor.rgbaA(it())>0 then img:drawPixel(it.x+cel.position.x,it.y+cel.position.y,0) end
-  end
-  img:saveAs(path)
-end
-export(app.params.full)
-for _,l in ipairs(s.layers) do
-  if l.name=='Attack' or l.name=='HP' or l.name=='Cost' or l.name=='ID' then l.isVisible=false end
-end
-export(app.params.clean)
-""")
 
-    for i,(cn,cost,atk,hp) in enumerate(stats):
-        if pieces and i<3:continue
-        stem=('stamp_chess_' if pieces else 'stamp_')+names[i]+('_diagonal' if diagonal else '_tilted' if tilted else '')
-        code=('II-' if i<3 else 'III-')+f'{i+1 if i<3 else i-2:02}'
-        rng=random.Random(i+305)
-        if pieces:
-            sky,art,fx=render(i-3,tilted,diagonal)
-        else:
-            sky=landscape(i)
-            art=canvas()
-            if i<3:weapon(i)
-            else:chess(i)
-            fx=canvas()
-            glint(*[(23,19),(54,21),(15,21),(21,27),(24,18),(19,16),(41,24),(25,21)][i])
-            for _ in range(15):
-                x,y=rng.randrange(4,60),rng.randrange(14,49)
-                if art.getpixel((x,y))[3]==0:d.point((x,y),Y)
-        layers={k:im.resize(size,0) for k,im in zip(('Sky','Art','FX'),(sky,art,fx))}
-        guide=Image.new('RGBA',size)
-        for title,val in zip(['ID','Cost','Attack','HP'],[code,cost,atk,hp]):
-            layers[title]=corner(title,val)
-            ImageDraw.Draw(guide).rectangle(layers[title].getbbox(),outline='#76ffbb')
-        layers['Corner guides']=guide
-        for title,img in layers.items():img.save(p/(title+'.png'))
-        args=dict(template=base.with_suffix('.aseprite'),source=src/(stem+'.aseprite'),tmp=p,full=dst/(stem+'.png'),clean=dst/(stem+'_art.png'))
-        cmd=[exe,'-b']
-        for name,path in args.items():cmd.extend(['--script-param',name+'='+path.resolve().as_posix()])
-        subprocess.run(cmd+['--script',str(lua)],check=True)
-        card=Image.open(args['full']).convert('RGBA')
-        mask=Image.open(str(base)+'_mask.png')
-        assert card.size==size and card.getchannel('A').tobytes()==mask.tobytes()
-        assert Image.open(args['clean']).getchannel('A').tobytes()==mask.tobytes()
+if __name__ == '__main__':
+    import zipfile
+    names=['sword','bow','shield','queen','bishop','rook','knight','pawn']
+    stats=re.findall(r'"(.)":\[(\d+),(\d+),(\d+),"',(root/'src/scripts/stamp_battle.gd').read_text('utf8'))
+    assert ''.join(v[0] for v in stats)=='剑弓盾后相车马兵'
+    if pieces:
+        from chess_pieces import render
+        names.append('king')
+        stats.append(('王','--','-','-'))
+    sheet=Image.new('RGBA',(416,280) if pieces else (552,280),'#30394b')
+    files=[]
+    manifest=[]
+    exe='E:/steam/steamapps/common/Aseprite/aseprite.exe'
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp)
+        lua=p/'build.lua'
+        lua.write_text("""
+    local s=app.open(app.params.template)
+    local cut
+    for _,l in ipairs(s.layers) do
+      local name=l.name
+      if name:sub(1,7)=='Example' then name='Sky' l.name=name end
+      if name=='Cutout' then cut=l
+      else
+        local img=Image{fromFile=app.params.tmp..'/'..name..'.png'}
+        s:newCel(l,1,img,Point(0,0))
+        l.isVisible=name~='Corner guides'
+      end
+    end
+    s:saveAs(app.params.source)
+    cut.isVisible=false
+    local function export(path)
+      local img=Image(s.spec)
+      img:drawSprite(s,1)
+      local cel=cut:cel(1)
+      for it in cel.image:pixels() do
+        if app.pixelColor.rgbaA(it())>0 then img:drawPixel(it.x+cel.position.x,it.y+cel.position.y,0) end
+      end
+      img:saveAs(path)
+    end
+    export(app.params.full)
+    for _,l in ipairs(s.layers) do
+      if l.name=='Attack' or l.name=='HP' or l.name=='Cost' or l.name=='ID' then l.isVisible=false end
+    end
+    export(app.params.clean)
+    """)
 
-        col,row=((i-3)%3,(i-3)//3) if pieces else (i%4,i//4)
-        sheet.alpha_composite(card,(8+136*col,8+136*row))
-        files.extend([args['source'],args['clean'],args['full']])
-        manifest.append(dict(id=code,name=cn,width=1,height=1,cost=int(cost) if cost.isdigit() else None,attack=int(atk) if atk.isdigit() else None,health=int(hp) if hp.isdigit() else None,art='res://'+args['clean'].relative_to(root).as_posix(),preview='res://'+args['full'].relative_to(root).as_posix()))
-sheet.resize((832,560) if pieces else (1104,560),0).save(src/'preview.png')
-meta=root/'design/assets'/(series+'.json')
-meta.write_text(json.dumps(dict(source='Original pixel art, tools/content-pipeline/base_stamps.py, Aseprite V3'+(' --diagonal, chess_pieces.py' if diagonal else ' --tilted, chess_pieces.py' if tilted else ' --pieces, chess_pieces.py' if pieces else ''),cards=manifest),ensure_ascii=False,indent=2),'utf8')
-exports=src.parent/'archive/exports';exports.mkdir(parents=True,exist_ok=True)
-with zipfile.ZipFile(exports/(series+'.zip'),'w',zipfile.ZIP_DEFLATED) as z:
-    for f in files+[src/'preview.png',meta]:z.write(f,f.name)
+        for i,(cn,cost,atk,hp) in enumerate(stats):
+            if pieces and i<3:continue
+            stem=('stamp_chess_' if pieces else 'stamp_')+names[i]+('_diagonal' if diagonal else '_tilted' if tilted else '')
+            code=('I-' if i<3 else 'II-')+f'{i+1 if i<3 else i-2:02}'
+            rng=random.Random(i+305)
+            if pieces:
+                sky,art,fx=render(i-3,tilted,diagonal)
+            else:
+                sky=landscape(i)
+                art=canvas()
+                if i<3:weapon(i)
+                else:chess(i)
+                fx=canvas()
+                glint(*[(23,19),(54,21),(15,21),(21,27),(24,18),(19,16),(41,24),(25,21)][i])
+                for _ in range(15):
+                    x,y=rng.randrange(4,60),rng.randrange(14,49)
+                    if art.getpixel((x,y))[3]==0:d.point((x,y),Y)
+            layers={k:im.resize(size,0) for k,im in zip(('Sky','Art','FX'),(sky,art,fx))}
+            guide=Image.new('RGBA',size)
+            for title,val in zip(['ID','Cost','Attack','HP'],[code,cost,atk,hp]):
+                layers[title]=corner(title,val)
+                ImageDraw.Draw(guide).rectangle(layers[title].getbbox(),outline='#76ffbb')
+            layers['Corner guides']=guide
+            for title,img in layers.items():img.save(p/(title+'.png'))
+            args=dict(template=base.with_suffix('.aseprite'),source=src/(stem+'.aseprite'),tmp=p,full=dst/(stem+'.png'),clean=dst/(stem+'_art.png'))
+            cmd=[exe,'-b']
+            for name,path in args.items():cmd.extend(['--script-param',name+'='+path.resolve().as_posix()])
+            subprocess.run(cmd+['--script',str(lua)],check=True)
+            card=Image.open(args['full']).convert('RGBA')
+            mask=Image.open(str(base)+'_mask.png')
+            assert card.size==size and card.getchannel('A').tobytes()==mask.tobytes()
+            assert Image.open(args['clean']).getchannel('A').tobytes()==mask.tobytes()
+
+            col,row=((i-3)%3,(i-3)//3) if pieces else (i%4,i//4)
+            sheet.alpha_composite(card,(8+136*col,8+136*row))
+            files.extend([args['source'],args['clean'],args['full']])
+            manifest.append(dict(id=code,name=cn,width=1,height=1,cost=int(cost) if cost.isdigit() else None,attack=int(atk) if atk.isdigit() else None,health=int(hp) if hp.isdigit() else None,art='res://'+args['clean'].relative_to(root).as_posix(),preview='res://'+args['full'].relative_to(root).as_posix()))
+    sheet.resize((832,560) if pieces else (1104,560),0).save(src/'preview.png')
+    meta=root/'design/assets'/(series+'.json')
+    meta.write_text(json.dumps(dict(source='Original pixel art, tools/content-pipeline/base_stamps.py, Aseprite V3'+(' --diagonal, chess_pieces.py' if diagonal else ' --tilted, chess_pieces.py' if tilted else ' --pieces, chess_pieces.py' if pieces else ''),cards=manifest),ensure_ascii=False,indent=2),'utf8')
+    with zipfile.ZipFile(src.parent/(series+'.zip'),'w',zipfile.ZIP_DEFLATED) as z:
+        for f in files+[src/'preview.png',meta]:z.write(f,f.name)
 
 
 

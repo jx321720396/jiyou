@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十二辰晷 · 第三辑</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b24;color:#f9eed7;font:16px "Microsoft YaHei",sans-serif}
+main{max-width:1320px;margin:auto;padding:3vw;display:grid;grid-template-columns:1.38fr 1fr;gap:4vw;align-items:center;min-height:100vh}
+h1{font:normal clamp(32px,4vw,58px) KaiTi,serif;letter-spacing:.16em;margin:8px 0}
+p{font-size:14px;color:#c7cdd0;line-height:1.7;margin:8px 0 16px}
+header{display:flex;align-items:center;justify-content:space-between;color:#dfbe83;font-size:14px;letter-spacing:.12em;border-bottom:1px solid #50606a;padding-bottom:12px}
+canvas{width:100%;cursor:pointer;display:block;margin:auto;max-width:88vh}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+button{color:inherit;font:inherit;background:transparent;cursor:pointer;border:1px solid #716855;padding:9px 13px;border-radius:4px}
+button:disabled{opacity:.4;cursor:default}button:not(:disabled):hover{color:#ffe0a1;background:#253744}
+#cards button{border:0;padding:0;font-size:14px;letter-spacing:.13em;color:#bcc3c6}
+#cards img{display:block;width:100%;margin-bottom:5px;transition:transform .15s}
+#cards button:hover img{transform:translateY(-3px)}
+#cards [aria-pressed=true]{color:#ffcf80}
+footer{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+#finish{flex:1;background:#e7c289;color:#1b232a}
+#info{min-height:24px;text-align:center;color:#eac993;margin:12px 0 0}
+#pin{display:flex;align-items:center;gap:14px;border-top:1px solid #50606a;margin-top:14px;padding-top:12px}
+#pinArt{width:clamp(74px,7vw,106px);aspect-ratio:1;display:grid;place-items:center;background:#182a36;border-radius:4px;color:#98a3ad;font:18px Georgia}
+#pinArt img{width:100%}
+#pin span{font-size:13px;color:#c5c9c6}
+#mode{margin-left:auto;font-size:14px}
+#cards img,#pinArt img{image-rendering:pixelated}
+#finish:disabled{background:#59616a;color:#fff}
+@media(max-width:800px){main{display:flex;flex-direction:column;gap:12px;padding:20px}section,aside{width:100%;max-width:540px}canvas{max-width:54vh}#cards{gap:9px}footer button{font-size:14px;padding:9px}}
+</style>
+<main><section><canvas id="dial" width="1280" height="1280" aria-label="子上午下，卯左酉右。点选时辰可激活或取消。"></canvas>
+<p id="info" aria-live="polite">载入石刻中…</p></section>
+<aside><header><span>集邮　/　第三辑</span><span id="count"></span></header>
+<h1>十二辰晷</h1>
+<p>点选生肖票或晷盘上的时辰。集齐十二枚后，嵌入隐藏的石质晷针。</p>
+<div id="cards"></div>
+<div id="pin"><div id="pinArt">EX</div><div>III-EX　石晷针<br><span id="pinNote">集齐十二枚后解锁</span></div><button id="mode">隐藏角标</button></div>
+<footer><button id="clear">全部重置</button><button id="all">激活外圈</button><button id="finish" disabled>嵌入晷针</button></footer></aside></main>
+<script>
+const el=id=>document.getElementById(id),dial=el('dial'),c=dial.getContext('2d')
+const names='子鼠 丑牛 寅虎 卯兔 辰龙 巳蛇 午马 未羊 申猴 酉鸡 戌狗 亥猪'.split(' ')
+const active=new Set(),pi=Math.PI,step=pi/6
+let done=false,ready=false,tagged=true,glow=true
+const pad=n=>String(n).padStart(2,'0')
+const times=i=>pad((2*i+23)%24)+' 时至 '+pad(2*i+1)+' 时'
+function image(name){
+ const img=new Image()
+ img.src='../assets/art/sprites/zodiac/stamp_zodiac_'+name+'.png'
+ img.alt=''
+ return img
+}
+const animals='rat ox tiger rabbit dragon snake horse ram monkey rooster dog pig'.split(' ')
+const gray=image('sundial_gray'),color=image('sundial'),litDial=image('sundial_awakened'),stone=new Image()
+stone.src='../assets/art/aseprite/zodiac/source/dial.png'
+const pin=image('gnomon'),pinClean=image('gnomon_art')
+const cards=names.map((name,i)=>{
+ const b=document.createElement('button'),key='III-'+pad(i+1)
+ const stem=animals[i],off=image(stem+'_gray'),on=image(stem)
+ b.title=key+' · '+name+'　'+times(i);b.onclick=()=>toggle(i)
+ b.append(off,name);el('cards').append(b)
+ return {b,off,on,offClean:image(stem+'_gray_art'),onClean:image(stem+'_art')}
+})
+function status(s){el('info').textContent=s}
+function paint(){
+ if(!ready)return
+ const full=active.size===12
+ if(!full)done=false
+ c.clearRect(0,0,1280,1280)
+ c.drawImage(done?(glow?litDial:color):gray,0,0)
+ c.save();c.translate(640,640)
+ cards.forEach(({b,on,off,onClean,offClean},i)=>{
+  const lit=active.has(i)
+  b.setAttribute('aria-pressed',String(lit))
+  b.replaceChildren(tagged?(lit?on:off):(lit?onClean:offClean),names[i])
+  if(lit&&!done){
+   c.save();c.beginPath()
+   const a=-pi/2-step*i
+   c.moveTo(0,0);c.arc(0,0,562,a-step/2,a+step/2);c.closePath();c.clip()
+   c.drawImage(color,-640,-640);c.restore()
+  }
+ })
+ if(!done){
+  c.beginPath();c.arc(0,0,282,0,2*pi);c.clip()
+  c.drawImage(stone,542,146,160,160,-282,-282,564,564)
+  const g=c.createRadialGradient(0,0,150,0,0,282)
+  g.addColorStop(0,'rgba(25,28,29,.70)');g.addColorStop(.90,'rgba(25,28,29,.78)');g.addColorStop(1,'rgba(10,12,14,.96)')
+  c.fillStyle=g;c.fillRect(-282,-282,564,564)
+  c.fillStyle='#fff1d3';c.textAlign='center';c.font='52px KaiTi,serif'
+  c.fillText(full?'嵌入晷针':'晷针未解锁',0,-5)
+  c.font='30px Georgia';c.fillText(full?'III  ·  EX':pad(active.size)+'   /   12',0,62)
+ }
+ c.restore()
+ el('count').textContent=done?'13 / 13　合璧':pad(active.size)+' / 12'
+ el('pinArt').replaceChildren(full?(tagged?pin:pinClean):'EX')
+ el('pinNote').textContent=done?'已入册':full?'点击晷心完成合璧':'集齐十二枚后解锁'
+ el('mode').textContent=tagged?'隐藏角标':'显示角标'
+ el('finish').disabled=!full
+ el('finish').textContent=done?(glow?'关闭光效':'开启光效'):'嵌入晷针'
+ status(done?'十二辰晷 · 典藏大邮票':full?'隐藏票 III-EX 已解锁，点击晷心即可合璧':'子时在上，沿逆时针依次入册')
+}
+function toggle(i){
+ if(!ready)return
+ if(active.has(i))active.delete(i);else active.add(i)
+ paint()
+ if(active.size<12)status(names[i]+'　·　'+times(i)+'　·　'+(active.has(i)?'已激活':'未激活'))
+}
+function finish(){if(active.size===12){glow=done?!glow:true;done=true;paint()}}
+function sector(x,y){return (Math.round(Math.atan2(-x,-y)/step)+12)%12}
+dial.onclick=e=>{
+ const box=dial.getBoundingClientRect(),x=(e.clientX-box.left)*1280/box.width-640,y=(e.clientY-box.top)*1280/box.height-640
+ const r=Math.hypot(x,y)
+ if(r<=282)finish();else if(r<562)toggle(sector(x,y))
+}
+el('clear').onclick=()=>{active.clear();paint()}
+el('all').onclick=()=>{names.forEach((_,i)=>active.add(i));paint()}
+el('finish').onclick=finish
+el('mode').onclick=()=>{tagged=!tagged;paint()}
+Promise.all([gray,color,litDial,stone,pin,pinClean,...cards.flatMap(t=>[t.on,t.off,t.onClean,t.offClean])].map(x=>x.decode())).then(()=>{ready=true;paint()}).catch(()=>status('未能载入图片，请完整解压资源包并保留 assets 目录。'))
+</script></html>

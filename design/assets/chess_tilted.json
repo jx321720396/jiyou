@@ -2,7 +2,7 @@
   "source": "Original pixel art, tools/content-pipeline/base_stamps.py, Aseprite V3 --tilted, chess_pieces.py",
   "cards": [
     {
-      "id": "III-01",
+      "id": "II-01",
       "name": "后",
       "width": 1,
       "height": 1,
@@ -13,7 +13,7 @@
       "preview": "res://assets/art/sprites/chess_tilted/stamp_chess_queen_tilted.png"
     },
     {
-      "id": "III-02",
+      "id": "II-02",
       "name": "相",
       "width": 1,
       "height": 1,
@@ -24,7 +24,7 @@
       "preview": "res://assets/art/sprites/chess_tilted/stamp_chess_bishop_tilted.png"
     },
     {
-      "id": "III-03",
+      "id": "II-03",
       "name": "车",
       "width": 1,
       "height": 1,
@@ -35,7 +35,7 @@
       "preview": "res://assets/art/sprites/chess_tilted/stamp_chess_rook_tilted.png"
     },
     {
-      "id": "III-04",
+      "id": "II-04",
       "name": "马",
       "width": 1,
       "height": 1,
@@ -46,7 +46,7 @@
       "preview": "res://assets/art/sprites/chess_tilted/stamp_chess_knight_tilted.png"
     },
     {
-      "id": "III-05",
+      "id": "II-05",
       "name": "兵",
       "width": 1,
       "height": 1,
@@ -57,7 +57,7 @@
       "preview": "res://assets/art/sprites/chess_tilted/stamp_chess_pawn_tilted.png"
     },
     {
-      "id": "III-06",
+      "id": "II-06",
       "name": "王",
       "width": 1,
       "height": 1,

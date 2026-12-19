@@ -13,6 +13,97 @@ var enemy_base: Button
 var own_base: Label
 var defend: Button
 
+const INSTANT_ART := {
+	"苹果":preload("res://assets/art/sprites/basic/stamp_apple.png"),
+	"拳头":preload("res://assets/art/sprites/basic/stamp_fist.png")
+}
+const POSTMARK := preload("res://assets/art/ui/ui_postmark.png")
+var dragging := false
+
+func instant_drag(_pos: Vector2, i: int) -> Variant:
+	if game.result!="" or i<0 or i>=game.hand.size():
+		return null
+	var kind: String = game.hand[i]
+	if not INSTANT_ART.has(kind) or game.money < Battle.price(kind):
+		return null
+	selected=i
+	origin=Vector2i(-1,-1)
+	dragging=true
+	info.text=Battle.INSTANTS[kind].hint
+	refresh_cells()
+	var preview:=Control.new()
+	var picture:=instant_picture(kind,72)
+	picture.position=Vector2(-36,-62)
+	picture.modulate.a=0.82
+	preview.add_child(picture)
+	cards.get_child(i).set_drag_preview(preview)
+	return {"kind":kind, "index":i, "battle":game}
+
+func accepts_instant(_pos: Vector2, data: Variant, p: Vector2i) -> bool:
+	if not dragging or not (data is Dictionary) or data.get("battle")!=game:
+		return false
+	return selected>=0 and selected<game.hand.size() and data.get("index")==selected \
+		and data.get("kind")==game.hand[selected] and game.instant_delta(selected,p)!=0
+
+func drop_instant(pos: Vector2, data: Variant, p: Vector2i) -> void:
+	if accepts_instant(pos,data,p):
+		use_instant(p)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DRAG_END and dragging:
+		dragging=false
+		reset_selection()
+
+func use_instant(p: Vector2i) -> void:
+	var kind: String=game.hand[selected]
+	var delta: int=game.play_instant(selected,p)
+	if delta==0:
+		reset_selection()
+		return
+	dragging=false
+	reset_selection()
+	# The target stays in place. Stamp only the spent hand card.
+	var cell: Button=cells[p]
+	var center:=cell.position+cell.size/2
+	var effect:=Control.new()
+	effect.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	effect.position=center
+	add_child(effect)
+	var paper:=instant_picture(kind,62)
+	paper.position=Vector2(-31,-31)
+	paper.pivot_offset=Vector2(31,31)
+	effect.add_child(paper)
+	var mark:=instant_picture(kind,62)
+	mark.texture=POSTMARK
+	mark.visible=false
+	paper.add_child(mark)
+	var change:=Label.new()
+	change.text="%+d" % delta
+	change.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	change.add_theme_font_size_override("font_size",26)
+	change.add_theme_color_override("font_color",Color("94ffad" if delta>0 else "ff8877"))
+	change.add_theme_constant_override("outline_size",7)
+	change.position=Vector2(10,-40)
+	effect.add_child(change)
+	var tween:=effect.create_tween()
+	tween.tween_property(paper,"scale",Vector2(0.9,0.9),0.08)
+	tween.tween_callback(mark.show)
+	tween.tween_interval(0.12)
+	tween.tween_property(paper,"modulate:a",0.0,0.18)
+	tween.parallel().tween_property(change,"position:y",-62.0,0.28)
+	tween.tween_property(change,"modulate:a",0.0,0.15)
+	tween.tween_callback(effect.queue_free)
+
+func instant_picture(kind: String,side: int) -> TextureRect:
+	var picture:=TextureRect.new()
+	picture.texture=INSTANT_ART[kind]
+	picture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	picture.size=Vector2(side,side)
+	picture.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	picture.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	return picture
+
+
 func text_at(value: String, x: int, y: int, font: int, color: String="e5e7ee") -> Label:
 	var l := Label.new()
 	l.position=Vector2(x,y)
@@ -37,11 +128,14 @@ func _ready() -> void:
 	text_at("手牌    ·    牌名 / 邮资",34,126,16,"9bbacd")
 	cards=GridContainer.new()
 	cards.columns=4
-	cards.position=Vector2(34,156)
-	add_child(cards)
+	var hand_scroll:=ScrollContainer.new()
+	hand_scroll.position=Vector2(34,156)
+	hand_scroll.size=Vector2(352,246)
+	add_child(hand_scroll)
+	hand_scroll.add_child(cards)
 	info=text_at("",34,414,16,"ffda94")
 
-	text_at("绿色可部署或移动，橙色可攻击。\n点选己方牌，再点目标立即行动。\n未攻击的牌在结束时自动守备。\n牌面显示攻击 / 当前生命。",34,498,16)
+	text_at("绿色可部署或移动，橙色可攻击。\n苹果、拳头可拖放或点选目标。\n未攻击的牌在结束时自动守备。\n牌面显示攻击 / 当前生命。",34,498,16)
 	defend=button("守备",34,632,88,50,defend_selected)
 	finish=button("结束回合",132,632,121,50,end_turn)
 	button("重开",263,632,84,50,restart)
@@ -57,6 +151,7 @@ func _ready() -> void:
 			var b:=button("",410+x*101,top,97,64,click.bind(p))
 			b.add_theme_font_size_override("font_size",16)
 			cells[p]=b
+			b.set_drag_forwarding(Callable(),accepts_instant.bind(p),drop_instant.bind(p))
 	text_at("行动记录",856,28,22,"ffda94")
 	log_text=RichTextLabel.new()
 	log_text.position=Vector2(856,77)
@@ -97,6 +192,9 @@ func choose(i:int) -> void:
 func click(p:Vector2i) -> void:
 	if game.result!="":
 		return
+	if selected>=0 and Battle.INSTANTS.has(game.hand[selected]):
+		use_instant(p)
+		return
 	if game.deploy(selected,p) or game.shift(origin,p):
 		origin=p
 		selected=-1
@@ -125,7 +223,14 @@ func refresh() -> void:
 		var k:String=game.hand[i]
 		var btn:=Button.new()
 		btn.custom_minimum_size=Vector2(78,52)
-		btn.text="%s  %d" % [k,Battle.STATS[k][0]]
+		btn.text="%s  %d" % [k,Battle.price(k)]
+		if Battle.INSTANTS.has(k):
+			btn.text="%s\n%d" % [k,Battle.price(k)]
+			btn.add_theme_font_size_override("font_size",14)
+			btn.icon=INSTANT_ART[k]
+			btn.add_theme_constant_override("icon_max_width",28)
+			btn.tooltip_text=Battle.INSTANTS[k].hint
+			btn.set_drag_forwarding(instant_drag.bind(i),Callable(),Callable())
 		btn.modulate=Color("ffda94") if i==selected else Color.WHITE
 		btn.pressed.connect(choose.bind(i))
 		btn.disabled=game.result!=""
@@ -136,9 +241,16 @@ func refresh() -> void:
 		var u:Dictionary=game.board[origin]
 		kind=u.kind
 		info.text="%s　攻击 %d　生命 %d/%d%s\n%s" % [kind,u.atk,u.hp,u.cap,"　已行动" if u.acted else "",Battle.STATS[kind][3]]
+	elif Battle.INSTANTS.has(kind):
+		info.text="%s   邮资 %d   即用票\n%s" % [kind,Battle.price(kind),Battle.INSTANTS[kind].hint]
+		if game.money<Battle.price(kind):
+			info.text+="\n邮资不足"
 	elif kind!="":
 		var stats:Array=Battle.STATS[kind]
 		info.text="%s   基础攻击 %d   生命 %d\n%s" % [kind,stats[1],stats[2],stats[3]]
+	refresh_cells()
+
+func refresh_cells() -> void:
 	for p in cells:
 		var b:Button=cells[p]
 		var color:="402c39" if p.y<4 else "203950"
@@ -161,6 +273,10 @@ func refresh() -> void:
 			if plan.target!=p:
 				b.text="%s\n%s拦截" % [game.board[p].kind,game.coord(plan.target)]
 				b.tooltip_text="实际命中 %s，伤害 %d" % [game.coord(plan.target),plan.power]
+		var delta: int=game.instant_delta(selected,p)
+		if delta!=0:
+			color="29755c" if delta>0 else "ab591f"
+			b.text="%s  %+d\n生命 %d → %d" % [game.board[p].kind,delta,game.board[p].hp,game.board[p].hp+delta]
 		if p==origin:
 			color="96712e"
 		var style:=StyleBoxFlat.new()

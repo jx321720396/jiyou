@@ -1,0 +1,151 @@
+{
+  "series": "III",
+  "title": "十二辰晷",
+  "provisional_stats": true,
+  "cards": [
+    {
+      "id": "III-01",
+      "name": "子鼠",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_rat.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_rat_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_rat_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_rat_gray_art.png"
+    },
+    {
+      "id": "III-02",
+      "name": "丑牛",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_ox.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_ox_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_ox_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_ox_gray_art.png"
+    },
+    {
+      "id": "III-03",
+      "name": "寅虎",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_tiger.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_tiger_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_tiger_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_tiger_gray_art.png"
+    },
+    {
+      "id": "III-04",
+      "name": "卯兔",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_rabbit.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_rabbit_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_rabbit_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_rabbit_gray_art.png"
+    },
+    {
+      "id": "III-05",
+      "name": "辰龙",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_dragon.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_dragon_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_dragon_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_dragon_gray_art.png"
+    },
+    {
+      "id": "III-06",
+      "name": "巳蛇",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_snake.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_snake_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_snake_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_snake_gray_art.png"
+    },
+    {
+      "id": "III-07",
+      "name": "午马",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_horse.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_horse_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_horse_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_horse_gray_art.png"
+    },
+    {
+      "id": "III-08",
+      "name": "未羊",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_ram.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_ram_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_ram_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_ram_gray_art.png"
+    },
+    {
+      "id": "III-09",
+      "name": "申猴",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_monkey.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_monkey_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_monkey_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_monkey_gray_art.png"
+    },
+    {
+      "id": "III-10",
+      "name": "酉鸡",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_rooster.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_rooster_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_rooster_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_rooster_gray_art.png"
+    },
+    {
+      "id": "III-11",
+      "name": "戌狗",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_dog.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_dog_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_dog_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_dog_gray_art.png"
+    },
+    {
+      "id": "III-12",
+      "name": "亥猪",
+      "cost": 100,
+      "attack": 6,
+      "health": 8,
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_pig.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_pig_art.png",
+      "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_pig_gray.png",
+      "inactive_art": "res://assets/art/sprites/zodiac/stamp_zodiac_pig_gray_art.png"
+    },
+    {
+      "id": "III-EX",
+      "name": "晷针",
+      "preview": "res://assets/art/sprites/zodiac/stamp_zodiac_gnomon.png",
+      "art": "res://assets/art/sprites/zodiac/stamp_zodiac_gnomon_art.png"
+    }
+  ],
+  "collection": {
+    "active": "res://assets/art/sprites/zodiac/stamp_zodiac_sundial.png",
+    "inactive": "res://assets/art/sprites/zodiac/stamp_zodiac_sundial_gray.png",
+    "small": "res://assets/art/sprites/zodiac/stamp_zodiac_sundial_512.png",
+    "awakened": "res://assets/art/sprites/zodiac/stamp_zodiac_sundial_awakened.png"
+  }
+}

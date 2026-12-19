@@ -1,0 +1,12 @@
+function wave(x,y,r){
+ for(let [a,c] of [[0,I],[2,M],[5,V],[9,T],[13,N]]){
+ poly(c,x-r*2,y,x-r,y-r*.35+a,x-r*.5,y-r*.85+a,x,y-r+a,x+r*.4,y-r*.8+a,x+r*.5,y-r*.55+a,x+r*.22,y-r*.7+a,x,y-r*.6+a,x-r*.1,y-r*.3+a,x+r,y+5,x-r*2,y+5)}
+ for(let j=0;j<26;j++)oval(I,x+r*.3+rnd()*r*.45,y-r*.5-rnd()*r*.48,j%2)
+}
+card('tempest',2,1,()=>{
+ sea(43,true)
+ for(let j=0;j<28;j++)oval(j%2?N:B,rnd()*dims()[0],rnd()*13,16,6)
+ for(let j=0;j<70;j++){let x=rnd()*dims()[0],y=rnd()*43;line(B,x,y,x-3,y+6)}
+ poly(I,70,6,51,26,63,24,49,49,76,18,64,20,80,6)
+ wave(100,55,30);wave(36,56,37);wave(80,66,19)
+})
