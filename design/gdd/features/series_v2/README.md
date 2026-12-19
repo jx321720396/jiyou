@@ -88,3 +88,14 @@
 - 战斗规则：`design/gdd/features/battle/design.md` ｜ 关卡与进度：`design/gdd/features/campaign/design.md`
 - 收藏与天体：`design/gdd/features/album/design.md` ｜ 表现：`design/gdd/features/presentation/design.md`
 - 系列登记表（仍指向 v1）：`design/assets/series.json` ｜ 已实装卡表：`design/assets/{stellar,basic,chess}.json`
+
+## 新系列草案 · 2026-12-19
+
+原九套为既有批次。以下两套单独试设计，不计入原批次的平衡统计。作者自绘，样票仅供构图参考。
+
+| 编号 | 系列 | 进度 |
+|---|---|---|
+| X | [四象](four_symbols.md) | 4 张，首张青龙 1×1 已有数值和关卡草案 |
+| XI | [二十八星宿](lunar_mansions.md) | 四组七宿，完成名称与收藏页规划 |
+
+[其他系列构思库](series_ideas.md) · 大航海与塔罗牌待同步，不占用本次编号。

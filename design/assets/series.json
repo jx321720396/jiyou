@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "note": "系列主题与策划文档的登记表。已有系列另有卡表 design/assets/<slug>.json；规划系列的 cards 为主题草案。每套的具体效果、数值、联动机制、每局规则与关卡设计见 design/gdd/features/series/<slug>.md。",
-  "numbering": "系列编号用罗马数字：I 星空、II 基础卡牌、III 国际象棋、IV 宝石、V 风景名胜、VI 神话传说、VII 二十四节气、VIII 十二生肖、IX 十二星座。编号一经使用不再复用。",
+  "numbering": "系列编号用罗马数字：I 星空、II 基础卡牌、III 国际象棋、IV 宝石、V 风景名胜、VI 神话传说、VII 二十四节气、VIII 十二生肖、IX 十二星座。编号一经使用不再复用。 新增草案 X 四象、XI 二十八星宿。",
   "series": [
     {
       "order": 1,
@@ -655,6 +655,177 @@
         }
       ],
       "design_doc": "design/gdd/features/series/constellations.md"
+    },
+    {
+      "order": 10,
+      "code": "X",
+      "slug": "four_symbols",
+      "name": "四象",
+      "name_en": "Four Symbols",
+      "status": "planned",
+      "count": 4,
+      "theme": "四方守位，东风接应",
+      "visual": "青碧金角，四方分色",
+      "palette": [],
+      "hook": "守位与调动",
+      "puzzle": "七宿寻龙",
+      "cards": [
+        {
+          "name": "青龙",
+          "idea": "东风",
+          "id": "X-01",
+          "width": 1,
+          "height": 1,
+          "cost": 50,
+          "attack": 3,
+          "health": 10,
+          "range": "本列 1 格",
+          "effect": "位于 D 列主动守备时，可令左邻符合条件的友军前进 1 格。每方每回合一次。",
+          "status": "draft"
+        },
+        {
+          "name": "朱雀",
+          "idea": "[待填]"
+        },
+        {
+          "name": "白虎",
+          "idea": "[待填]"
+        },
+        {
+          "name": "玄武",
+          "idea": "[待填]"
+        }
+      ],
+      "design_doc": "design/gdd/features/series_v2/four_symbols.md"
+    },
+    {
+      "order": 11,
+      "code": "XI",
+      "slug": "lunar_mansions",
+      "name": "二十八星宿",
+      "name_en": "Twenty-Eight Mansions",
+      "status": "planned",
+      "count": 28,
+      "theme": "四方各七宿",
+      "visual": "星点与四方长卷",
+      "palette": [],
+      "hook": "归宿与专题集邮",
+      "puzzle": "七宿排序",
+      "cards": [
+        {
+          "name": "角宿",
+          "idea": "青龙 · [待填]"
+        },
+        {
+          "name": "亢宿",
+          "idea": "青龙 · [待填]"
+        },
+        {
+          "name": "氐宿",
+          "idea": "青龙 · [待填]"
+        },
+        {
+          "name": "房宿",
+          "idea": "青龙 · [待填]"
+        },
+        {
+          "name": "心宿",
+          "idea": "青龙 · [待填]"
+        },
+        {
+          "name": "尾宿",
+          "idea": "青龙 · [待填]"
+        },
+        {
+          "name": "箕宿",
+          "idea": "青龙 · [待填]"
+        },
+        {
+          "name": "井宿",
+          "idea": "朱雀 · [待填]"
+        },
+        {
+          "name": "鬼宿",
+          "idea": "朱雀 · [待填]"
+        },
+        {
+          "name": "柳宿",
+          "idea": "朱雀 · [待填]"
+        },
+        {
+          "name": "星宿",
+          "idea": "朱雀 · [待填]"
+        },
+        {
+          "name": "张宿",
+          "idea": "朱雀 · [待填]"
+        },
+        {
+          "name": "翼宿",
+          "idea": "朱雀 · [待填]"
+        },
+        {
+          "name": "轸宿",
+          "idea": "朱雀 · [待填]"
+        },
+        {
+          "name": "奎宿",
+          "idea": "白虎 · [待填]"
+        },
+        {
+          "name": "娄宿",
+          "idea": "白虎 · [待填]"
+        },
+        {
+          "name": "胃宿",
+          "idea": "白虎 · [待填]"
+        },
+        {
+          "name": "昴宿",
+          "idea": "白虎 · [待填]"
+        },
+        {
+          "name": "毕宿",
+          "idea": "白虎 · [待填]"
+        },
+        {
+          "name": "觜宿",
+          "idea": "白虎 · [待填]"
+        },
+        {
+          "name": "参宿",
+          "idea": "白虎 · [待填]"
+        },
+        {
+          "name": "斗宿",
+          "idea": "玄武 · [待填]"
+        },
+        {
+          "name": "牛宿",
+          "idea": "玄武 · [待填]"
+        },
+        {
+          "name": "女宿",
+          "idea": "玄武 · [待填]"
+        },
+        {
+          "name": "虚宿",
+          "idea": "玄武 · [待填]"
+        },
+        {
+          "name": "危宿",
+          "idea": "玄武 · [待填]"
+        },
+        {
+          "name": "室宿",
+          "idea": "玄武 · [待填]"
+        },
+        {
+          "name": "壁宿",
+          "idea": "玄武 · [待填]"
+        }
+      ],
+      "design_doc": "design/gdd/features/series_v2/lunar_mansions.md"
     }
   ]
 }
