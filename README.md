@@ -2,7 +2,7 @@
 
 以集邮为主题的 2D 游戏（暂定名），使用 **Godot 4.7.2 + Aseprite 1.3.18** 制作。
 
-仓库：<https://github.com/tianjiang027-source/jiyou>
+仓库：<https://github.com/jx321720396/jiyou>
 
 ## 目录结构
 
